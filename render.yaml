@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: stumblebyte-multiplayer
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MAX_PLAYERS
+        value: 500
+      - key: DEFAULT_NICK
+        value: gg./sgbesty
+      - key: DISCORD_TOKEN
+        sync: false
